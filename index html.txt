@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff6b6b,#ff9ff3,#54a0ff);
+    overflow:hidden;
+    position:relative;
+}
+
+.container{
+    text-align:center;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    padding:30px;
+    border-radius:25px;
+    width:90%;
+    max-width:500px;
+    color:white;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    animation:fadeIn 1.2s ease;
+}
+
+h1{
+    font-size:2.5rem;
+    margin-bottom:15px;
+    animation:bounce 2s infinite;
+}
+
+h2{
+    font-size:1.5rem;
+    margin-bottom:15px;
+}
+
+p{
+    font-size:1rem;
+    line-height:1.6;
+}
+
+.cake{
+    font-size:80px;
+    margin:20px 0;
+}
+
+.btn{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#ff4d6d;
+    font-size:1rem;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:scale(0.8);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* Confetti */
+.confetti{
+    position:absolute;
+    width:10px;
+    height:20px;
+    top:-20px;
+    opacity:0.8;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+@media(max-width:600px){
+    h1{
+        font-size:2rem;
+    }
+
+    h2{
+        font-size:1.2rem;
+    }
+
+    p{
+        font-size:0.95rem;
+    }
+
+    .cake{
+        font-size:65px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎉 Happy Birthday! 🎉</h1>
+
+    <div class="cake">🎂</div>
+
+    <h2>Dear Friend</h2>
+
+    <p>
+        Wishing you a day filled with happiness, laughter,
+        love, and unforgettable moments. May all your dreams
+        come true and your year ahead be filled with success,
+        good health, and endless joy! ✨
+    </p>
+
+    <button class="btn" onclick="showMessage()">
+        Click for Surprise 🎁
+    </button>
+</div>
+
+<script>
+// Create Confetti
+const colors = [
+    "#ff6b6b",
+    "#feca57",
+    "#48dbfb",
+    "#1dd1a1",
+    "#ff9ff3",
+    "#ffffff"
+];
+
+for(let i=0;i<150;i++){
+    let confetti = document.createElement("div");
+    confetti.classList.add("confetti");
+
+    confetti.style.left = Math.random()*100 + "vw";
+    confetti.style.backgroundColor =
+        colors[Math.floor(Math.random()*colors.length)];
+
+    confetti.style.animationDuration =
+        (Math.random()*3 + 3) + "s";
+
+    confetti.style.animationDelay =
+        Math.random()*5 + "s";
+
+    confetti.style.width =
+        (Math.random()*8 + 5) + "px";
+
+    confetti.style.height =
+        (Math.random()*15 + 8) + "px";
+
+    document.body.appendChild(confetti);
+}
+
+function showMessage(){
+    alert("🎂 Have an amazing birthday filled with love, joy and lots of cake! 🎉");
+}
+</script>
+
+</body>
+</html>
